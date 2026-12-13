@@ -1,0 +1,6 @@
+# Signaler un problème de sécurité sur ce site (prototype statique, sans serveur ni données).
+Contact: https://github.com/juleslouis/leo-drums/security/advisories/new
+Contact: https://github.com/juleslouis/leo-drums/issues
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: fr, en
+Canonical: https://juleslouis.github.io/leo-drums/.well-known/security.txt
