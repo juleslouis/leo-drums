@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { grooves, type GrooveKey, type Voice } from '../content/grooves'
+import { asset } from '../lib/asset'
 import { useGroove } from '../lib/drums'
 import { clock } from '../lib/format'
 import { DrumKit } from './DrumKit'
@@ -108,7 +109,7 @@ export function DemoPlayer({ groove, title, duration = 90, video, vertical = fal
   if (video) {
     return (
       <div className={`overflow-hidden rounded-2xl border border-line bg-black ${className}`}>
-        <video src={video} controls playsInline className={`w-full ${vertical ? 'aspect-[9/16]' : 'aspect-video'} object-cover`} onEnded={onEnded} />
+        <video src={asset(video)} controls playsInline className={`w-full ${vertical ? 'aspect-[9/16]' : 'aspect-video'} object-cover`} onEnded={onEnded} />
       </div>
     )
   }

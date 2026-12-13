@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { brand } from '../content/brand'
+import { asset } from '../lib/asset'
 import { grooves } from '../content/grooves'
 import type { Product } from '../content/products'
 import { DrumKit } from './DrumKit'
@@ -8,7 +9,7 @@ import { Plus } from './Icons'
 
 /* ---------------- Logo ---------------- */
 export function Logo({ className = '' }: { className?: string }) {
-  if (brand.logoSrc) return <img src={brand.logoSrc} alt={brand.name} className={`h-6 w-auto ${className}`} />
+  if (brand.logoSrc) return <img src={asset(brand.logoSrc)} alt={brand.name} className={`h-6 w-auto ${className}`} />
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
@@ -95,7 +96,7 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
 /* ---------------- Visuel produit ---------------- */
 export function ProductVisual({ product, className = '', large = false }: { product: Product; className?: string; large?: boolean }) {
   if (product.media.cover) {
-    return <img src={product.media.cover} alt="" className={`h-full w-full object-cover ${className}`} />
+    return <img src={asset(product.media.cover)} alt="" className={`h-full w-full object-cover ${className}`} />
   }
   const g = grooves[product.coverGroove]
   const accent = `hsl(${product.hue} 70% 60%)`
@@ -149,9 +150,9 @@ export function DemoNote({ children, className = '' }: { children: ReactNode; cl
 export function MediaSlot({ label, hint, src, className = '' }: { label: string; hint: string; src?: string | null; className?: string }) {
   if (src) {
     return /\.(mp4|webm|mov)$/i.test(src) ? (
-      <video src={src} autoPlay muted loop playsInline className={`h-full w-full object-cover ${className}`} />
+      <video src={asset(src)} autoPlay muted loop playsInline className={`h-full w-full object-cover ${className}`} />
     ) : (
-      <img src={src} alt={label} className={`h-full w-full object-cover ${className}`} />
+      <img src={asset(src)} alt={label} className={`h-full w-full object-cover ${className}`} />
     )
   }
   return (

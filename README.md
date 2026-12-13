@@ -1,5 +1,7 @@
 # LEO DRUMS — prototype de démonstration
 
+**Site en ligne : https://juleslouis.github.io/leo-drums/**
+
 Prototype complet d'un business de cours de batterie en ligne autour de Léo (@leowis42) :
 homepage, boutique, trois pages de vente, parcours d'achat simulé, espace élève navigable
 et calculateur de chiffre d'affaires (`/business-demo`).
@@ -44,7 +46,14 @@ npm run build
 npm run preview
 ```
 
-> En hébergement, configure une redirection de toutes les URL vers `index.html` (application monopage).
+Publier sur GitHub Pages (branche `gh-pages`) :
+
+```bash
+npm run deploy
+```
+
+Le site est servi sous `/leo-drums/` : c'est réglé dans `vite.config.ts` (`base`). Les chemins de médias
+commençant par `/` (ex. `/media/hero.mp4`) sont préfixés automatiquement.
 
 ---
 
