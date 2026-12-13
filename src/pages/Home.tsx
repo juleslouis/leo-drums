@@ -47,7 +47,7 @@ export default function Home() {
                 <div><dt className="eyebrow">J'aime</dt><dd className="mt-1.5 text-xl font-semibold">{compact(a.likes + b.likes)}</dd></div>
                 <div><dt className="eyebrow">Comptes</dt><dd className="mt-1.5 text-xl font-semibold">2</dd></div>
               </dl>
-              <a href="https://www.tiktok.com/@leowis42" target="_blank" rel="noreferrer"
+              <a href="https://www.tiktok.com/@leowis42" target="_blank" rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-mute transition-colors hover:text-paper">
                 <TikTokMark className="h-3 w-3" /> @leowis42 + @leo.wis · chiffres au {a.checkedAt}
               </a>
@@ -134,7 +134,7 @@ export default function Home() {
               { handle: b.handle, url: b.url, followers: b.followers, likes: b.likes, top: b.topViews, style: b.style, photo: '/media/leo/sunset-field.jpg', n: '02' },
             ].map((acc, i) => (
               <Reveal key={acc.handle} delay={i * 90} className="h-full">
-                <a href={acc.url} target="_blank" rel="noreferrer"
+                <a href={acc.url} target="_blank" rel="noopener noreferrer"
                   className="group grid h-full overflow-hidden rounded-3xl border border-line bg-ink-2/80 backdrop-blur transition-colors hover:border-line-2 sm:grid-cols-[0.85fr_1fr]">
                   <div className="relative aspect-[4/3] overflow-hidden sm:aspect-auto">
                     <img src={asset(acc.photo)} alt={`Compte @${acc.handle}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />

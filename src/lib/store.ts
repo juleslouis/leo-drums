@@ -19,10 +19,33 @@ const initial: State = {
   orders: [],
 }
 
+/**
+ * Relit l'état sauvegardé en validant chaque champ : une valeur modifiée
+ * à la main dans le navigateur ne doit jamais faire planter le site.
+ */
+const VALID_SLUGS = new Set(['drum-cover-starter', 'play-like-leo', 'drum-cover-system'])
+const isId = (v: unknown): v is string => typeof v === 'string' && /^[a-z0-9-]{1,40}$/.test(v)
+
 const load = (): State => {
   try {
-    const raw = localStorage.getItem(KEY)
-    return raw ? { ...initial, ...JSON.parse(raw) } : initial
+    const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null')
+    if (!raw || typeof raw !== 'object') return initial
+    const owned = Array.isArray(raw.owned) ? raw.owned.filter((s: unknown) => isId(s) && VALID_SLUGS.has(s)) : initial.owned
+    const completed: State['completed'] = {}
+    if (raw.completed && typeof raw.completed === 'object') {
+      for (const slug of VALID_SLUGS) {
+        const list = raw.completed[slug]
+        if (Array.isArray(list)) completed[slug] = list.filter(isId).slice(0, 200)
+      }
+    }
+    const ll = raw.lastLesson
+    const lastLesson = ll && isId(ll.slug) && VALID_SLUGS.has(ll.slug) && isId(ll.lessonId) ? { slug: ll.slug, lessonId: ll.lessonId } : null
+    const orders = Array.isArray(raw.orders)
+      ? raw.orders
+          .filter((o: { id?: unknown; slug?: unknown; at?: unknown }) => o && typeof o.id === 'string' && /^DEMO-[A-Z0-9]{1,10}$/.test(o.id) && isId(o.slug) && typeof o.at === 'number')
+          .slice(-50)
+      : []
+    return { owned, completed, lastLesson, orders }
   } catch {
     return initial
   }

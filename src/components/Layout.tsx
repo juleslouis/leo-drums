@@ -116,7 +116,7 @@ function Footer() {
             {brand.socials.map((s) => (
               <li key={s.label}>
                 {s.url ? (
-                  <a href={s.url} target="_blank" rel="noreferrer" className="hover:text-paper">{s.label} <span className="text-mute">{s.handle}</span></a>
+                  <a href={s.url} {...(s.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="hover:text-paper">{s.label} <span className="text-mute">{s.handle}</span></a>
                 ) : (
                   <span className="text-mute">{s.label} — {s.handle}</span>
                 )}

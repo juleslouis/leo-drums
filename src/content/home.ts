@@ -2,8 +2,7 @@
  * TEXTES DE LA PAGE D'ACCUEIL
  * ------------------------------------------------------------------
  * Tous les textes et médias de la homepage. Les médias à `null`
- * affichent une illustration de remplacement : renseigne un chemin
- * (ex. '/media/hero.mp4') pour afficher les vraies vidéos de Léo.
+ * affichent un emplacement visuel. Les vidéos TikTok sont dans tiktok.ts.
  */
 
 export const home = {
@@ -87,10 +86,10 @@ export const home = {
 
   faq: [
     { q: 'Je débute complètement, par quoi commencer ?', a: 'Par Drum Cover Starter. Il part de zéro : écouter un morceau, compter, jouer un premier groove régulier.' },
-    { q: 'Faut-il une batterie acoustique ?', a: 'Non. Une batterie électronique convient parfaitement, et une partie des exercices se fait sur un pad.' },
+    { q: 'Faut-il une batterie acoustique ?', a: 'Non. Léo joue lui-même sur les deux : une batterie électronique convient parfaitement, et une partie des exercices se fait sur un pad.' },
     { q: 'Les cours sont-ils déjà disponibles ?', a: 'Pas encore. Ce site est un prototype : les programmes sont des concepts présentés pour illustrer le projet.' },
     { q: 'Combien de temps ai-je accès aux cours ?', a: 'L’accès prévu est illimité, à ton rythme, sans abonnement.' },
     { q: 'Puis-je être remboursé ?', a: 'Une garantie satisfait ou remboursé est envisagée au lancement. Ses conditions exactes seront précisées sur la page de chaque cours.' },
-    { q: 'Les vidéos utilisent-elles de la musique connue ?', a: "Les démonstrations s'appuient sur des parties originales. Tu appliques ensuite la méthode aux morceaux que tu aimes." },
+    { q: 'Les cours utilisent-ils de la musique connue ?', a: "Sur TikTok, Léo reprend des morceaux connus. Dans les cours, les démonstrations s'appuient sur des parties originales pour respecter les droits musicaux : tu appliques ensuite la méthode aux morceaux que tu aimes." },
   ],
 }

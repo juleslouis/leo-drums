@@ -1,0 +1,3 @@
+# Prototype de démonstration : pas d'indexation.
+User-agent: *
+Disallow: /

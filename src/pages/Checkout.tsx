@@ -23,7 +23,7 @@ function Field({ label, placeholder }: { label: string; placeholder: string }) {
 export default function Checkout() {
   const { slug } = useParams()
   const product = getProduct(slug)
-  usePageTitle('Commande')
+  usePageTitle(product ? 'Commande' : 'Page introuvable')
   const navigate = useNavigate()
   const { owned } = useStore()
   const [loading, setLoading] = useState(false)

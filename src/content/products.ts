@@ -220,7 +220,7 @@ export const products: Product[] = [
       'Tu cherches un cours de jazz ou de technique pure.',
     ],
     benefits: [
-      { title: 'Une méthode, pas des astuces', text: 'Les mêmes étapes à chaque morceau, du premier écoute à la dernière prise.' },
+      { title: 'Une méthode, pas des astuces', text: 'Les mêmes étapes à chaque morceau, de la première écoute à la dernière prise.' },
       { title: 'Débloquer les passages durs', text: 'Isoler, ralentir, boucler, remonter : une routine précise pour chaque difficulté.' },
       { title: 'Plus de précision', text: 'Dynamique, ghost notes, placements de grosse caisse : ce qui fait sonner un groove.' },
       { title: 'Voir sous tous les angles', text: 'Vue POV, vue mains, vue pieds : tu vois exactement ce qui se joue.' },

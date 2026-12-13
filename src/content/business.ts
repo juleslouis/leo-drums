@@ -23,12 +23,20 @@ export const scenarios: Scenario[] = [
 /** Répartition du chiffre d'affaires brut. */
 export const split = { creator: 0.5, partner: 0.5 }
 
-/** Bornes des curseurs. */
+/** Bornes des curseurs (et limites dures des champs : voir `limits`). */
 export const ranges = {
   monthlyViews: { min: 100_000, max: 5_000_000, step: 50_000 },
   clickRate: { min: 0.05, max: 3, step: 0.05 },
   conversionRate: { min: 0.1, max: 8, step: 0.1 },
   averageCart: { min: 9.9, max: 99.9, step: 1 },
+}
+
+/** Valeurs maximales acceptées dans les champs (évite les saisies absurdes). */
+export const limits = {
+  monthlyViews: 100_000_000,
+  clickRate: 100,
+  conversionRate: 100,
+  averageCart: 1_000,
 }
 
 /**

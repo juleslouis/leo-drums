@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { brand } from '../content/brand'
-import { cadence, nextSteps, partnership, ranges, scenarios, split } from '../content/business'
+import { cadence, limits, nextSteps, partnership, ranges, scenarios, split } from '../content/business'
 import { products } from '../content/products'
 import { Info } from '../components/Icons'
 import { asset } from '../lib/asset'
@@ -30,10 +30,10 @@ function Field({ f, value, onChange }: { f: (typeof FIELDS)[number]; value: numb
           <span className="mt-0.5 block text-[12.5px] leading-snug text-mute">{f.help}</span>
         </label>
         <div className="flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-line-2 bg-ink-3 pr-2.5 focus-within:border-soft">
-          <input id={f.key} type="number" inputMode="decimal" value={value} min={0} step={r.step}
+          <input id={f.key} type="number" inputMode="decimal" value={value} min={0} max={limits[f.key]} step={r.step}
             onChange={(e) => {
               const v = Number(e.target.value.replace(',', '.'))
-              if (Number.isFinite(v) && v >= 0) onChange(v)
+              if (Number.isFinite(v)) onChange(Math.min(limits[f.key], Math.max(0, v)))
             }}
             className="h-10 w-[112px] bg-transparent pl-3 text-right font-mono text-[14px] tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
           <span className="font-mono text-[11px] text-mute">{f.unit}</span>

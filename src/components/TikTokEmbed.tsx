@@ -23,6 +23,8 @@ export function TikTokEmbed({ video, autoPlay = false, className = '', rounded =
       {on ? (
         <iframe src={tiktokPlayer(video.id)} title={`${video.song} — TikTok de Léo`} loading="lazy"
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
           className="absolute inset-0 h-full w-full border-0" />
       ) : (
         <button type="button" onClick={() => setOn(true)} aria-label={`Lire ${video.song}`}
@@ -56,7 +58,7 @@ export function TikTokMark({ className = '' }: { className?: string }) {
 }
 
 export const TikTokLink = ({ video }: { video: TikTokVideo }) => (
-  <a href={tiktokUrl(video.id, video.account)} target="_blank" rel="noreferrer" className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute transition-colors hover:text-paper">
+  <a href={tiktokUrl(video.id, video.account)} target="_blank" rel="noopener noreferrer" className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute transition-colors hover:text-paper">
     Voir sur TikTok ↗
   </a>
 )

@@ -2,7 +2,7 @@ import type { Voice } from '../content/grooves'
 
 /**
  * Batterie vue de dessus — la perspective d'un POV.
- * Illustration originale, en attendant les vraies vidéos de Léo.
+ * Illustration originale, utilisée dans les lecteurs de leçons (démo).
  */
 
 type Piece = { v: Voice; cx: number; cy: number; r: number; cymbal?: boolean }

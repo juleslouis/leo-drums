@@ -138,7 +138,7 @@ export function DemoPlayer({ groove, title, duration = 90, video, vertical = fal
         {/* Badges */}
         <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2">
           <span className="rounded-full border border-line-2 bg-ink/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-soft backdrop-blur">
-            Aperçu fictif
+            Démo du format
           </span>
           {playing && (
             <span className="flex items-center gap-1.5 rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[10px] text-paper backdrop-blur">

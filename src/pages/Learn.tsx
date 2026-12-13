@@ -64,7 +64,7 @@ function LessonList({ product, current, compact = false }: { product: Product; c
 export function CourseHome() {
   const { slug } = useParams()
   const product = getProduct(slug)
-  usePageTitle(product?.name)
+  usePageTitle(product ? product.name : 'Page introuvable')
   const { owned, completed } = useStore()
   const [sheet, setSheet] = useState<{ lesson: LessonT; name: string } | null>(null)
   if (!product) return <NotFound />
@@ -137,7 +137,7 @@ export function LessonPage() {
   const lessons = product ? allLessons(product) : []
   const idx = lessons.findIndex((l) => l.id === lessonId)
   const lesson = lessons[idx]
-  usePageTitle(lesson?.title)
+  usePageTitle(lesson ? lesson.title : 'Page introuvable')
 
   const canView = !!product && owned.includes(product.slug)
   useEffect(() => {

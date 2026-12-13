@@ -8,7 +8,7 @@ const SECTIONS = [
     title: 'Mentions légales (démonstration)',
     body: [
       `Éditeur : ${brand.legal.publisher}.`,
-      `Contact : ${brand.legal.contact}.`,
+      `Contact et signalement d’un problème (sécurité compris) : ${brand.legal.contact}`,
       `Hébergement : ${brand.legal.host}.`,
       'Ce site est un prototype destiné à illustrer un projet. Il ne constitue pas une offre commerciale.',
     ],

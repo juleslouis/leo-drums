@@ -71,8 +71,8 @@ export const brand = {
 
   legal: {
     publisher: 'Projet LEO DRUMS — prototype non commercial',
-    contact: 'contact@exemple.fr',
-    host: 'Hébergement local (démonstration)',
+    contact: 'https://github.com/juleslouis/leo-drums/issues',
+    host: 'GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis',
   },
 }
 

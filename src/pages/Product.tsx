@@ -15,7 +15,7 @@ import NotFound from './NotFound'
 export default function Product() {
   const { slug } = useParams()
   const product = getProduct(slug)
-  usePageTitle(product?.name)
+  usePageTitle(product ? product.name : 'Page introuvable')
   const { owned } = useStore()
   const [preview, setPreview] = useState<Lesson | null>(null)
   const [openModule, setOpenModule] = useState<string | null>('m1')
@@ -213,7 +213,7 @@ export default function Product() {
               </Reveal>
             ))}
           </div>
-          <DemoNote className="mt-8">Lecteurs de démonstration : grooves originaux synthétisés dans le navigateur. Aucune vidéo réelle de {brand.creator} n'est utilisée.</DemoNote>
+          <DemoNote className="mt-8">Les leçons ne sont pas encore tournées : ces lecteurs illustrent le format, avec des grooves originaux joués par le navigateur.</DemoNote>
         </section>
       )}
 

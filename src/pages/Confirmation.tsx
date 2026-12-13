@@ -12,7 +12,7 @@ export default function Confirmation() {
   const product = getProduct(slug)
   const { state } = useLocation() as { state?: { order?: string } }
   const { orders } = useStore()
-  usePageTitle('Commande confirmée')
+  usePageTitle(product ? 'Commande confirmée' : 'Page introuvable')
   if (!product) return <NotFound />
 
   const order = state?.order ?? [...orders].reverse().find((o) => o.slug === product.slug)?.id ?? 'DEMO'
