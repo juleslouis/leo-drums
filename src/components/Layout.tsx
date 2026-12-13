@@ -135,7 +135,7 @@ function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-3 py-6 text-[12px] text-mute sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {brand.name} · Prototype de démonstration, non commercial.</p>
+          <p>© {new Date().getFullYear()} {brand.name} · Prototype de démonstration, non commercial. Photos et vidéos : {brand.creator} (@leowis42), via TikTok.</p>
           <Link to="/business-demo" className="font-mono uppercase tracking-[0.14em] text-line-2 transition-colors hover:text-soft">
             Business demo
           </Link>

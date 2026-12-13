@@ -12,11 +12,19 @@ export function Logo({ className = '' }: { className?: string }) {
   if (brand.logoSrc) return <img src={asset(brand.logoSrc)} alt={brand.name} className={`h-6 w-auto ${className}`} />
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
-        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth="1" />
-        <circle cx="12" cy="12" r="2.4" fill="var(--color-brass)" />
-      </svg>
+      {brand.avatarSrc ? (
+        <span className="relative block h-8 w-8 shrink-0 overflow-hidden rounded-full ring-1 ring-brass/70 ring-offset-2 ring-offset-ink">
+          <img src={asset(brand.avatarSrc)} alt={brand.creator} width={32} height={32}
+            className="h-full w-full scale-110 object-cover grayscale contrast-125 brightness-[1.35]" />
+          <span className="absolute inset-0 bg-brass/10 mix-blend-overlay" />
+        </span>
+      ) : (
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+          <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth="1" />
+          <circle cx="12" cy="12" r="2.4" fill="var(--color-brass)" />
+        </svg>
+      )}
       <span className="whitespace-nowrap text-[15px] font-semibold tracking-[0.14em]">{brand.name}</span>
     </span>
   )
@@ -96,7 +104,23 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
 /* ---------------- Visuel produit ---------------- */
 export function ProductVisual({ product, className = '', large = false }: { product: Product; className?: string; large?: boolean }) {
   if (product.media.cover) {
-    return <img src={asset(product.media.cover)} alt="" className={`h-full w-full object-cover ${className}`} />
+    const accentC = `hsl(${product.hue} 70% 60%)`
+    return (
+      <div className={`relative h-full w-full overflow-hidden bg-ink-3 ${className}`}>
+        <img src={asset(product.media.cover)} alt="" loading="lazy" className="h-full w-full object-cover saturate-[.85]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-ink/30" />
+        <div className="absolute inset-0 mix-blend-soft-light" style={{ background: `hsl(${product.hue} 60% 45% / .35)` }} />
+        <div className="absolute left-5 top-5 flex flex-col gap-2">
+          <span className="font-mono text-[11px] tracking-[0.2em] text-paper/90">0{product.order} / 03</span>
+          <span className="flex gap-1">
+            {[1, 2, 3].map((n) => (
+              <span key={n} className="h-1 w-4 rounded-full" style={{ background: n <= product.levelRank ? accentC : 'rgba(242,239,233,.25)' }} />
+            ))}
+          </span>
+        </div>
+        {large && <span className="absolute bottom-4 right-5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/60">Photo · TikTok @leowis42</span>}
+      </div>
+    )
   }
   const g = grooves[product.coverGroove]
   const accent = `hsl(${product.hue} 70% 60%)`

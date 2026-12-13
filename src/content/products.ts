@@ -193,7 +193,7 @@ export const products: Product[] = [
     ],
     hue: 38,
     coverGroove: 'basic',
-    media: { cover: null, trailer: null },
+    media: { cover: '/media/leo/unhappy.jpg', trailer: null },
   },
 
   {
@@ -326,7 +326,7 @@ export const products: Product[] = [
     ],
     hue: 200,
     coverGroove: 'funk',
-    media: { cover: null, trailer: null },
+    media: { cover: '/media/leo/studio.jpg', trailer: null },
   },
 
   {
@@ -492,7 +492,7 @@ export const products: Product[] = [
     ],
     hue: 350,
     coverGroove: 'halftime',
-    media: { cover: null, trailer: null },
+    media: { cover: '/media/leo/kit-zildjian.jpg', trailer: null },
   },
 ]
 

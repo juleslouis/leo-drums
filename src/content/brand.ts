@@ -21,20 +21,31 @@ export const brand = {
    * (ex. '/media/logo.svg').
    */
   logoSrc: null as string | null,
+  /** Photo de profil affichée à côté du nom (capture du profil TikTok). */
+  avatarSrc: '/media/leo/avatar.jpg' as string | null,
 
   socials: [
     { label: 'TikTok', handle: '@leowis42', url: 'https://www.tiktok.com/@leowis42' },
-    { label: 'TikTok (2e compte)', handle: 'à renseigner', url: null },
-    { label: 'Instagram', handle: 'à venir', url: null },
-    { label: 'YouTube', handle: 'à venir', url: null },
+    { label: 'YouTube', handle: '@leowis42', url: 'https://www.youtube.com/@leowis42' },
+    { label: 'Contact pro', handle: 'leowis.business@gmail.com', url: 'mailto:leowis.business@gmail.com' },
   ],
 
-  /** Chiffres publics utilisés sur le site (sources : comptes TikTok). */
+  /**
+   * Chiffres publics vérifiés sur https://www.tiktok.com/@leowis42
+   * le 13 décembre 2026. Mets-les à jour ici.
+   */
   audience: {
-    mainAccountFollowers: 270_000,
-    secondAccountFollowers: 75_000,
-    avgViewsPerVideo: 45_000,
-    videosOver5M: 7,
+    checkedAt: '13 décembre 2026',
+    followers: 274_300,
+    likes: 12_200_000,
+    /** Playlist « 500k + » du profil. */
+    videosOver500k: 23,
+    /** Vidéo la plus vue parmi les épinglées (Babydoll). */
+    topViews: 5_600_000,
+    /** Échantillon : les 16 dernières vidéos publiées (hors épinglées). */
+    recent: { videos: 16, totalViews: 878_569, average: 54_900, median: 5_200 },
+    /** Collaboration de marque visible dans la bio. */
+    partner: 'Donner (batterie électronique DED-100, code promo en bio)',
   },
 
   /** Mode démonstration : bandeau, paiements désactivés, mentions. */

@@ -6,7 +6,7 @@ import { DemoPlayer } from '../components/DemoPlayer'
 import { Arrow, Check, Clock, File, Layers, Lock, Play } from '../components/Icons'
 import { Modal } from '../components/Modal'
 import { ProductCard } from '../components/ProductCard'
-import { Accordion, Crumbs, DemoNote, Reveal, SectionHead, btn } from '../components/ui'
+import { Accordion, Crumbs, DemoNote, ProductVisual, Reveal, SectionHead, btn } from '../components/ui'
 import { minutes, price } from '../lib/format'
 import { useStore } from '../lib/store'
 import { usePageTitle } from '../lib/usePageTitle'
@@ -76,9 +76,15 @@ export default function Product() {
               </Reveal>
             </div>
             <Reveal delay={80}>
-              <DemoPlayer groove={p.coverGroove} video={p.media.trailer} duration={60} title={`${p.slug}-trailer`} />
+              {p.media.trailer ? (
+                <DemoPlayer groove={p.coverGroove} video={p.media.trailer} duration={60} title={`${p.slug}-trailer`} />
+              ) : (
+                <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-line sm:aspect-[4/3]">
+                  <ProductVisual product={p} large />
+                </div>
+              )}
               <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
-                Bande-annonce · aperçu fictif — la vraie vidéo de présentation remplacera ce lecteur
+                {p.media.trailer ? 'Bande-annonce du cours' : `${brand.creator} en POV · la bande-annonce du cours prendra cette place`}
               </p>
             </Reveal>
           </div>

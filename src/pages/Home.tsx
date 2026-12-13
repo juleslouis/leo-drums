@@ -2,17 +2,19 @@ import { Link } from 'react-router-dom'
 import { brand } from '../content/brand'
 import { home } from '../content/home'
 import { products } from '../content/products'
-import { DemoPlayer } from '../components/DemoPlayer'
+import { tiktok } from '../content/tiktok'
+import { TikTokEmbed, TikTokLink, TikTokMark } from '../components/TikTokEmbed'
 import { Arrow, Check, Close } from '../components/Icons'
 import { ProductCard } from '../components/ProductCard'
 import { Accordion, MediaSlot, Reveal, SectionHead, btn } from '../components/ui'
+import { asset } from '../lib/asset'
 import { compact } from '../lib/format'
 import { usePageTitle } from '../lib/usePageTitle'
 
 export default function Home() {
   usePageTitle()
   const { hero, philosophy, method, clips, transparency } = home
-  const followers = brand.audience.mainAccountFollowers + brand.audience.secondAccountFollowers
+  const a = brand.audience
 
   return (
     <>
@@ -40,10 +42,14 @@ export default function Home() {
             </div>
             <div className="hero-in">
               <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">
-                <div><dt className="eyebrow">Abonnés</dt><dd className="mt-1.5 text-xl font-semibold">{compact(followers)}</dd></div>
-                <div><dt className="eyebrow">Par vidéo</dt><dd className="mt-1.5 text-xl font-semibold">≈ {compact(brand.audience.avgViewsPerVideo)}</dd></div>
-                <div><dt className="eyebrow">Plus de 5 M</dt><dd className="mt-1.5 text-xl font-semibold">{brand.audience.videosOver5M} vidéos</dd></div>
+                <div><dt className="eyebrow">Abonnés</dt><dd className="mt-1.5 text-xl font-semibold">{compact(a.followers)}</dd></div>
+                <div><dt className="eyebrow">J'aime</dt><dd className="mt-1.5 text-xl font-semibold">{compact(a.likes)}</dd></div>
+                <div><dt className="eyebrow">+500 k vues</dt><dd className="mt-1.5 text-xl font-semibold">{a.videosOver500k} vidéos</dd></div>
               </dl>
+              <a href="https://www.tiktok.com/@leowis42" target="_blank" rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-mute transition-colors hover:text-paper">
+                <TikTokMark className="h-3 w-3" /> @leowis42 · chiffres au {a.checkedAt}
+              </a>
             </div>
           </div>
 
@@ -51,16 +57,10 @@ export default function Home() {
             <div className="relative">
               <div className="absolute -inset-6 rounded-[40px] bg-[radial-gradient(closest-side,rgba(226,166,74,0.12),transparent)]" />
               <div className="relative rounded-[30px] border border-line-2 bg-ink-3 p-2 shadow-2xl shadow-black/70">
-                {hero.video ? (
-                  <div className="aspect-[9/16] overflow-hidden rounded-[22px]">
-                    <MediaSlot label="" hint="" src={hero.video} />
-                  </div>
-                ) : (
-                  <DemoPlayer groove="pop" vertical autoPlay loop duration={45} title="hero" className="rounded-[22px]" />
-                )}
+                <TikTokEmbed video={tiktok.hero} autoPlay rounded="rounded-[22px]" className="border-0" />
               </div>
               <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
-                Emplacement vidéo POV · à remplacer par une vidéo de {brand.creator}
+                {tiktok.hero.song} · {compact(tiktok.hero.views)} vues sur TikTok
               </p>
             </div>
           </div>
@@ -92,6 +92,7 @@ export default function Home() {
             <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-line">
               <MediaSlot label={`Portrait de ${brand.creator} à la batterie`} hint="/public/media/portrait.jpg" src={philosophy.portrait} />
             </div>
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">{philosophy.caption}</p>
           </Reveal>
           <div className="order-1 flex flex-col justify-center md:order-2">
             <Reveal>
@@ -101,7 +102,7 @@ export default function Home() {
               <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-soft">
                 {philosophy.paragraphs.map((p) => <p key={p}>{p}</p>)}
               </div>
-              <p className="mt-5 font-mono text-[12px] text-mute">— {brand.creator}</p>
+              <p className="mt-5 font-mono text-[11px] text-mute">— Texte proposé, à écrire avec {brand.creator}</p>
             </Reveal>
             <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
               {philosophy.principles.map((pr, i) => (
@@ -136,6 +137,21 @@ export default function Home() {
         </ol>
       </section>
 
+      {/* GALERIE */}
+      <section aria-label="Photos" className="overflow-hidden">
+        <div className="flex gap-3 px-5 sm:gap-4 sm:px-8 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
+          <div className="flex shrink-0 animate-[marquee_60s_linear_infinite] gap-3 sm:gap-4 motion-reduce:animate-none">
+            {[...home.gallery, ...home.gallery].map((g, i) => (
+              <figure key={i} className={`relative shrink-0 overflow-hidden rounded-2xl border border-line ${g.wide ? 'aspect-[16/10] w-[78vw] max-w-[520px]' : 'aspect-[3/4] w-[46vw] max-w-[260px]'}`}>
+                <img src={asset(g.src)} alt={g.alt} loading="lazy" className="h-full w-full object-cover saturate-[.9]" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-10 font-mono text-[10px] uppercase tracking-[0.14em] text-paper/80">{g.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+        <p className="container-x mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">Captures de vidéos TikTok de {brand.creator} · batterie acoustique et électronique</p>
+      </section>
+
       {/* APERÇUS */}
       <section className="py-20 md:py-28">
         <div className="container-x mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -144,14 +160,13 @@ export default function Home() {
         </div>
         <div className="container-x">
           <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
-            {clips.items.map((c) => (
-              <div key={c.title} className="w-[68vw] max-w-[280px] shrink-0 snap-start lg:w-auto lg:max-w-none">
-                {c.video ? (
-                  <div className="aspect-[9/16] overflow-hidden rounded-2xl border border-line"><MediaSlot label={c.title} hint="" src={c.video} /></div>
-                ) : (
-                  <DemoPlayer groove={c.groove} vertical duration={30} title={c.title} />
-                )}
-                <p className="mt-3 text-[15px] font-medium">{c.title}</p>
+            {tiktok.clips.map((v) => (
+              <div key={v.id} className="w-[68vw] max-w-[280px] shrink-0 snap-start lg:w-auto lg:max-w-none">
+                <TikTokEmbed video={v} />
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <p className="truncate text-[14px] text-soft">{v.song} · {v.artist}</p>
+                  <TikTokLink video={v} />
+                </div>
               </div>
             ))}
           </div>
@@ -191,10 +206,12 @@ export default function Home() {
       <section className="container-x">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl border border-line bg-ink-2 px-8 py-16 text-center grain md:py-24">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_70%_at_50%_100%,rgba(226,166,74,0.1),transparent)]" />
-            <p className="eyebrow mb-5">Prêt à jouer</p>
-            <h2 className="h-section mx-auto max-w-2xl">Choisis le morceau. On s'occupe de la méthode.</h2>
-            <Link to="/courses" className={`${btn.primary} mt-9`}>{hero.cta} <Arrow size={16} /></Link>
+            <img src={asset(home.ctaPhoto)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/30" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_70%_at_50%_100%,rgba(226,166,74,0.12),transparent)]" />
+            <p className="eyebrow relative mb-5">Prêt à jouer</p>
+            <h2 className="h-section relative mx-auto max-w-2xl">Choisis le morceau. On s'occupe de la méthode.</h2>
+            <Link to="/courses" className={`${btn.primary} relative mt-9`}>{hero.cta} <Arrow size={16} /></Link>
           </div>
         </Reveal>
       </section>

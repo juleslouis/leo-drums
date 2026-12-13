@@ -6,8 +6,6 @@
  * (ex. '/media/hero.mp4') pour afficher les vraies vidéos de Léo.
  */
 
-import type { GrooveKey } from './grooves'
-
 export const home = {
   hero: {
     eyebrow: 'Cours de batterie en ligne',
@@ -16,16 +14,14 @@ export const home = {
       'Des cours pratiques, des techniques et des décompositions de morceaux pour jouer avec assurance — pensés par un batteur, pour des batteurs.',
     cta: 'Découvrir les cours',
     secondary: 'Voir la méthode',
-    /** Vidéo verticale (POV) ou photo du hero. null = illustration. */
-    video: null as string | null,
-    poster: null as string | null,
   },
 
   philosophy: {
     eyebrow: 'La philosophie',
     title: 'On apprend en jouant de la vraie musique.',
     /** Photo de Léo à la batterie. null = emplacement visuel. */
-    portrait: null as string | null,
+    portrait: '/media/leo/neon.jpg' as string | null,
+    caption: 'Le kit électronique de Léo · capture TikTok',
     paragraphs: [
       "Je joue de la batterie sur les morceaux que j'aime, et je les partage en POV. Beaucoup d'entre vous me demandent comment j'apprends une partie, comment je travaille un passage difficile, comment je filme.",
       "Ces cours répondent à ces questions, simplement. Pas de méthode miracle : de l'écoute, de la régularité, et une façon de travailler qui marche pour moi et que je t'explique en détail.",
@@ -49,16 +45,22 @@ export const home = {
   },
 
   clips: {
-    eyebrow: 'Aperçus',
-    title: 'Un aperçu du format.',
-    note: 'Aperçus fictifs : grooves originaux joués par le navigateur, en attendant les vraies vidéos de Léo.',
-    items: [
-      { title: 'Groove rock en couches', groove: 'rock', video: null },
-      { title: 'Ghost notes, tout doucement', groove: 'funk', video: null },
-      { title: 'Le break qui retombe sur le 1', groove: 'fill', video: null },
-      { title: 'Half-time au ralenti', groove: 'halftime', video: null },
-    ] as { title: string; groove: GrooveKey; video: string | null }[],
+    eyebrow: 'Sur TikTok',
+    title: 'Ses covers les plus vus.',
+    note: 'Vraies vidéos de Léo, lues avec le lecteur officiel de TikTok. Le son se règle dans le lecteur.',
   },
+
+  /** Bande photo défilante (captures de vidéos de Léo). */
+  gallery: [
+    { src: '/media/leo/studio.jpg', alt: 'Everlong · local de répétition', wide: true },
+    { src: '/media/leo/unhappy.jpg', alt: 'Unhappy · 3,9 M vues', wide: false },
+    { src: '/media/leo/kit-zildjian.jpg', alt: '505 · le kit acoustique', wide: true },
+    { src: '/media/leo/neon.jpg', alt: 'Kit électronique Donner', wide: false },
+    { src: '/media/leo/babydoll.jpg', alt: 'Babydoll · 5,6 M vues', wide: true },
+    { src: '/media/leo/closer.jpg', alt: 'Come a little closer', wide: false },
+  ],
+
+  ctaPhoto: '/media/leo/babydoll.jpg',
 
   transparency: {
     eyebrow: 'Transparence',

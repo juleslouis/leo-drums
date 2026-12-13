@@ -31,11 +31,14 @@ export const ranges = {
   averageCart: { min: 9.9, max: 99.9, step: 1 },
 }
 
-/** Repère : volume publié estimé à partir du rythme actuel de Léo. */
+/**
+ * Repère : vues mensuelles estimées.
+ * Moyenne vérifiée des 16 dernières vidéos (TikTok, 13/12/2026)
+ * × rythme de publication indiqué dans le brief (non vérifié).
+ */
 export const cadence = {
-  accounts: 2,
-  videosPerAccountPerMonth: 15, // une vidéo tous les deux jours
-  avgViewsPerVideo: 45_000,
+  videosPerMonth: 15, // une vidéo tous les deux jours
+  avgViewsPerVideo: 54_900,
 }
 
 export const partnership = {

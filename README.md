@@ -80,7 +80,8 @@ Tout le contenu est séparé du code, dans `src/content/` :
 | `products.ts` | Les 3 cours : prix, textes, public, bénéfices, modules, leçons, FAQ, médias |
 | `home.ts` | Textes et médias de la page d'accueil, FAQ générale |
 | `business.ts` | Scénarios du calculateur, partage 50/50, rôles, prochaines étapes |
-| `grooves.ts` | Patterns rythmiques des lecteurs de démonstration |
+| `tiktok.ts` | Vraies vidéos TikTok de Léo (lecteur officiel) : identifiants, titres, vues, images |
+| `grooves.ts` | Patterns rythmiques des lecteurs de leçons (démo) |
 
 ### Changer le nom ou le logo
 
@@ -93,7 +94,13 @@ fichier dans `public/media/` et renseigne `logoSrc: '/media/logo.svg'`. Le favic
 Dans `src/content/products.ts`, modifie `price` (ex. `19.9`) ou les textes du cours.
 Le nombre de leçons et la durée totale affichés sont calculés automatiquement à partir des leçons.
 
-### Remplacer les visuels par les vraies vidéos / photos de Léo
+### Photos et vidéos de Léo
+
+Les photos de `public/media/leo/` sont des captures de ses vidéos TikTok publiques. Les vidéos de
+l'accueil sont lues avec le lecteur officiel TikTok (`src/content/tiktok.ts` : il suffit de changer
+l'identifiant d'une vidéo). Les chiffres d'audience vérifiés sont dans `brand.ts` (`audience`).
+
+### Remplacer d'autres visuels
 
 Place les fichiers dans `public/media/`, puis renseigne le chemin :
 

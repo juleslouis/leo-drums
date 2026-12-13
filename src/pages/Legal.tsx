@@ -34,7 +34,8 @@ const SECTIONS = [
     title: 'Contenus et médias',
     body: [
       'Les cours présentés sont des concepts : ils n’ont pas encore été enregistrés.',
-      'Les lecteurs vidéo sont des démonstrations : les grooves sont des motifs originaux synthétisés dans le navigateur. Aucune musique commerciale ni image de tiers n’est utilisée.',
+      'Les photos sont des captures des vidéos TikTok publiques de Léo (@leowis42). Les vidéos de la page d’accueil sont lues avec le lecteur officiel de TikTok : elles et leur musique restent hébergées par TikTok.',
+      'Les lecteurs des leçons sont des démonstrations : les grooves sont des motifs originaux synthétisés dans le navigateur.',
     ],
   },
 ]

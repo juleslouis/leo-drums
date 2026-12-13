@@ -4,6 +4,7 @@ import { brand } from '../content/brand'
 import { cadence, nextSteps, partnership, ranges, scenarios, split } from '../content/business'
 import { products } from '../content/products'
 import { Info } from '../components/Icons'
+import { asset } from '../lib/asset'
 import { Reveal, SectionHead } from '../components/ui'
 import { compact, number, percent, price, priceRound } from '../lib/format'
 import { compute, type Inputs } from '../lib/revenue'
@@ -109,7 +110,8 @@ export default function BusinessDemo() {
     setSel('custom')
   }
 
-  const estViews = cadence.accounts * cadence.videosPerAccountPerMonth * cadence.avgViewsPerVideo
+  const estViews = cadence.videosPerMonth * cadence.avgViewsPerVideo
+  const a = brand.audience
   const avgPrice = products.reduce((n, p) => n + p.price, 0) / products.length
 
   return (
@@ -117,7 +119,12 @@ export default function BusinessDemo() {
       {/* En-tête */}
       <section className="border-b border-line">
         <div className="container-x pb-14 pt-12 md:pb-20 md:pt-16">
-          <p className="eyebrow">Business demo · document de travail pour {brand.creator}</p>
+          <div className="flex items-center gap-3">
+            {brand.avatarSrc && (
+              <img src={asset(brand.avatarSrc)} alt="" className="h-10 w-10 rounded-full object-cover grayscale contrast-125 brightness-[1.35] ring-1 ring-brass/70 ring-offset-2 ring-offset-ink" />
+            )}
+            <p className="eyebrow">Business demo · document de travail pour {brand.creator} (@leowis42)</p>
+          </div>
           <h1 className="h-display mt-5 max-w-4xl">Ce que pourrait devenir l'activité.</h1>
           <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-soft">
             Un simulateur pour discuter des ordres de grandeur, à partir d'hypothèses que l'on peut modifier ensemble.
@@ -126,10 +133,10 @@ export default function BusinessDemo() {
 
           <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { k: 'Compte principal', v: `${compact(brand.audience.mainAccountFollowers)} abonnés` },
-              { k: 'Second compte', v: `${compact(brand.audience.secondAccountFollowers)} abonnés` },
-              { k: 'Vues moyennes / vidéo', v: `≈ ${compact(brand.audience.avgViewsPerVideo)}` },
-              { k: 'Vidéos > 5 M de vues', v: `${brand.audience.videosOver5M}` },
+              { k: 'Abonnés TikTok', v: compact(a.followers) },
+              { k: "J'aime cumulés", v: compact(a.likes) },
+              { k: 'Vidéos à +500 k vues', v: `${a.videosOver500k}` },
+              { k: 'Record', v: `${compact(a.topViews)} vues` },
             ].map((s) => (
               <div key={s.k} className="bg-ink-2 p-5">
                 <p className="eyebrow">{s.k}</p>
@@ -137,10 +144,16 @@ export default function BusinessDemo() {
               </div>
             ))}
           </div>
+          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
+            Source : profil TikTok public, relevé le {a.checkedAt} · collaboration de marque déjà en place : {a.partner}
+          </p>
           <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-line p-5 text-[14px] text-soft sm:flex-row sm:items-center sm:justify-between">
             <p>
-              <span className="text-paper">Repère :</span> {cadence.accounts} comptes × {cadence.videosPerAccountPerMonth} vidéos/mois × {compact(cadence.avgViewsPerVideo)} vues
-              ≈ <span className="font-semibold text-paper">{number(estViews)} vues par mois</span> au rythme actuel.
+              <span className="text-paper">Repère :</span> {cadence.videosPerMonth} vidéos/mois × {compact(cadence.avgViewsPerVideo)} vues (moyenne des {a.recent.videos} dernières vidéos)
+              ≈ <span className="font-semibold text-paper">{number(estViews)} vues par mois</span>.
+              <span className="mt-1 block text-[12px] text-mute">
+                Médiane de ces vidéos : ≈ {compact(a.recent.median)} vues — la moyenne est tirée par quelques vidéos très vues. Rythme de publication non vérifié.
+              </span>
             </p>
             <button type="button" onClick={() => update('monthlyViews', estViews)}
               className="shrink-0 rounded-full border border-line-2 px-4 py-2 text-[13px] text-paper hover:bg-ink-3">
