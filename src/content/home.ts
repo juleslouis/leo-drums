@@ -52,15 +52,25 @@ export const home = {
 
   /** Bande photo défilante (captures de vidéos de Léo). */
   gallery: [
+    { src: '/media/leo/sunset-golden.jpg', alt: 'Just give me a reason · 3,9 M vues', wide: false },
     { src: '/media/leo/studio.jpg', alt: 'Everlong · local de répétition', wide: true },
+    { src: '/media/leo/sunset-field.jpg', alt: "I can't handle change · 1,3 M vues", wide: false },
     { src: '/media/leo/unhappy.jpg', alt: 'Unhappy · 3,9 M vues', wide: false },
     { src: '/media/leo/kit-zildjian.jpg', alt: '505 · le kit acoustique', wide: true },
     { src: '/media/leo/neon.jpg', alt: 'Kit électronique Donner', wide: false },
     { src: '/media/leo/babydoll.jpg', alt: 'Babydoll · 5,6 M vues', wide: true },
-    { src: '/media/leo/closer.jpg', alt: 'Come a little closer', wide: false },
+    { src: '/media/leo/sunset-sailor.jpg', alt: 'Sailor song · 4,9 M vues', wide: false },
   ],
 
-  ctaPhoto: '/media/leo/babydoll.jpg',
+  ctaPhoto: '/media/leo/sunset-golden.jpg',
+
+  /** Section « deux comptes ». */
+  accounts: {
+    eyebrow: 'Deux comptes',
+    title: ['Je l’ai fait deux fois.', 'La méthode, je te la montre.'],
+    text: "Un premier compte en local de répétition, un second en plein champ, au coucher du soleil. Deux univers différents, partis de zéro, avec la même façon de travailler : choisir un morceau, le décortiquer, le jouer proprement, et publier avec régularité.",
+    note: 'Personne ne peut garantir des vues : ce qu’on t’apprend, c’est la méthode et le jeu, pas un chiffre.',
+  },
 
   transparency: {
     eyebrow: 'Transparence',

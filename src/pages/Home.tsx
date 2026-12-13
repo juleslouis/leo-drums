@@ -15,6 +15,7 @@ export default function Home() {
   usePageTitle()
   const { hero, philosophy, method, clips, transparency } = home
   const a = brand.audience
+  const b = brand.secondAccount
 
   return (
     <>
@@ -42,13 +43,13 @@ export default function Home() {
             </div>
             <div className="hero-in">
               <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">
-                <div><dt className="eyebrow">Abonnés</dt><dd className="mt-1.5 text-xl font-semibold">{compact(a.followers)}</dd></div>
-                <div><dt className="eyebrow">J'aime</dt><dd className="mt-1.5 text-xl font-semibold">{compact(a.likes)}</dd></div>
-                <div><dt className="eyebrow">+500 k vues</dt><dd className="mt-1.5 text-xl font-semibold">{a.videosOver500k} vidéos</dd></div>
+                <div><dt className="eyebrow">Abonnés</dt><dd className="mt-1.5 text-xl font-semibold">{compact(a.followers + b.followers)}</dd></div>
+                <div><dt className="eyebrow">J'aime</dt><dd className="mt-1.5 text-xl font-semibold">{compact(a.likes + b.likes)}</dd></div>
+                <div><dt className="eyebrow">Comptes</dt><dd className="mt-1.5 text-xl font-semibold">2</dd></div>
               </dl>
               <a href="https://www.tiktok.com/@leowis42" target="_blank" rel="noreferrer"
                 className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-mute transition-colors hover:text-paper">
-                <TikTokMark className="h-3 w-3" /> @leowis42 · chiffres au {a.checkedAt}
+                <TikTokMark className="h-3 w-3" /> @leowis42 + @leo.wis · chiffres au {a.checkedAt}
               </a>
             </div>
           </div>
@@ -112,6 +113,61 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DEUX COMPTES */}
+      <section className="relative overflow-hidden py-20 md:py-28">
+        <img src={asset('/media/leo/sunset-golden.jpg')} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-3xl" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/70 to-ink" />
+        <div className="container-x relative">
+          <Reveal>
+            <p className="eyebrow mb-4">{home.accounts.eyebrow}</p>
+            <h2 className="h-section max-w-3xl">{home.accounts.title[0]}<br /><span className="text-soft">{home.accounts.title[1]}</span></h2>
+            <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-soft">{home.accounts.text}</p>
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+            {[
+              { handle: a.handle, url: 'https://www.tiktok.com/@leowis42', followers: a.followers, likes: a.likes, top: a.topViews, style: a.style, photo: '/media/leo/kit-zildjian.jpg', n: '01' },
+              { handle: b.handle, url: b.url, followers: b.followers, likes: b.likes, top: b.topViews, style: b.style, photo: '/media/leo/sunset-field.jpg', n: '02' },
+            ].map((acc, i) => (
+              <Reveal key={acc.handle} delay={i * 90} className="h-full">
+                <a href={acc.url} target="_blank" rel="noreferrer"
+                  className="group grid h-full overflow-hidden rounded-3xl border border-line bg-ink-2/80 backdrop-blur transition-colors hover:border-line-2 sm:grid-cols-[0.85fr_1fr]">
+                  <div className="relative aspect-[4/3] overflow-hidden sm:aspect-auto">
+                    <img src={asset(acc.photo)} alt={`Compte @${acc.handle}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                    <span className="absolute left-4 top-4 rounded-full bg-black/50 px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-paper backdrop-blur">COMPTE {acc.n}</span>
+                  </div>
+                  <div className="flex flex-col p-6 md:p-7">
+                    <p className="flex items-center gap-2 text-[20px] font-semibold tracking-tight"><TikTokMark /> @{acc.handle}</p>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-soft">{acc.style}</p>
+                    <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-line pt-5">
+                      <div><dt className="eyebrow">Abonnés</dt><dd className="mt-1 text-[22px] font-semibold tracking-tight">{compact(acc.followers)}</dd></div>
+                      <div><dt className="eyebrow">J'aime</dt><dd className="mt-1 text-[22px] font-semibold tracking-tight">{compact(acc.likes)}</dd></div>
+                      <div><dt className="eyebrow">Record</dt><dd className="mt-1 text-[22px] font-semibold tracking-tight">{compact(acc.top)}</dd></div>
+                    </dl>
+                  </div>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <p className="eyebrow">Sur @leo.wis · au coucher du soleil</p>
+            <p className="max-w-md text-[13px] leading-relaxed text-mute">{home.accounts.note}</p>
+          </div>
+          <div className="-mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
+            {tiktok.second.map((v) => (
+              <div key={v.id} className="w-[68vw] max-w-[300px] shrink-0 snap-start lg:w-auto lg:max-w-none">
+                <TikTokEmbed video={v} />
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <p className="truncate text-[14px] text-soft">{v.song} · {v.artist}</p>
+                  <TikTokLink video={v} />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -8,7 +8,7 @@ export function ProductCard({ product, detailed = false }: { product: Product; d
   return (
     <Link to={`/courses/${product.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-2 transition-all duration-500 ease-out-soft hover:-translate-y-1 hover:border-line-2 hover:bg-ink-3">
-      <div className="aspect-[16/11] overflow-hidden">
+      <div className="aspect-[5/6] overflow-hidden">
         <ProductVisual product={product} className="transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]" />
       </div>
       <div className="flex flex-1 flex-col p-6">

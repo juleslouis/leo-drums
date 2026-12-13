@@ -108,7 +108,7 @@ export default function Checkout() {
         {/* Récapitulatif */}
         <aside className="order-1 lg:order-2">
           <div className="card overflow-hidden lg:sticky lg:top-24">
-            <div className="aspect-[16/8]"><ProductVisual product={p} /></div>
+            <div className="aspect-[16/8]"><ProductVisual product={p} wide /></div>
             <div className="p-6">
               <p className="eyebrow">Récapitulatif</p>
               <p className="mt-2 text-[20px] font-semibold tracking-tight">{p.name}</p>

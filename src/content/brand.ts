@@ -26,6 +26,7 @@ export const brand = {
 
   socials: [
     { label: 'TikTok', handle: '@leowis42', url: 'https://www.tiktok.com/@leowis42' },
+    { label: 'TikTok', handle: '@leo.wis', url: 'https://www.tiktok.com/@leo.wis' },
     { label: 'YouTube', handle: '@leowis42', url: 'https://www.youtube.com/@leowis42' },
     { label: 'Contact pro', handle: 'leowis.business@gmail.com', url: 'mailto:leowis.business@gmail.com' },
   ],
@@ -34,7 +35,10 @@ export const brand = {
    * Chiffres publics vérifiés sur https://www.tiktok.com/@leowis42
    * le 13 décembre 2026. Mets-les à jour ici.
    */
+  /** Compte principal @leowis42. */
   audience: {
+    handle: 'leowis42',
+    style: 'Covers POV en local de répétition et sur kit électronique',
     checkedAt: '13 décembre 2026',
     followers: 274_300,
     likes: 12_200_000,
@@ -46,6 +50,16 @@ export const brand = {
     recent: { videos: 16, totalViews: 878_569, average: 54_900, median: 5_200 },
     /** Collaboration de marque visible dans la bio. */
     partner: 'Donner (batterie électronique DED-100, code promo en bio)',
+  },
+
+  /** Second compte TikTok, vérifié le 13 décembre 2026. */
+  secondAccount: {
+    handle: 'leo.wis',
+    url: 'https://www.tiktok.com/@leo.wis',
+    followers: 94_600,
+    likes: 3_900_000,
+    topViews: 4_900_000,
+    style: 'Covers tournés en extérieur, au coucher du soleil',
   },
 
   /** Mode démonstration : bandeau, paiements désactivés, mentions. */

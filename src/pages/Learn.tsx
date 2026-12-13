@@ -81,7 +81,7 @@ export function CourseHome() {
       <div className="mt-8 grid gap-10 lg:grid-cols-[1.6fr_1fr]">
         <div>
           <div className="overflow-hidden rounded-3xl border border-line">
-            <div className="aspect-[21/9]"><ProductVisual product={product} large /></div>
+            <div className="aspect-[21/9]"><ProductVisual product={product} large wide /></div>
           </div>
           <h1 className="mt-8 text-[clamp(2rem,4.5vw,3rem)] font-semibold tracking-[-0.03em]">{product.name}</h1>
           <p className="mt-2 text-[17px] text-soft">{product.tagline}</p>

@@ -56,7 +56,7 @@ export function TikTokMark({ className = '' }: { className?: string }) {
 }
 
 export const TikTokLink = ({ video }: { video: TikTokVideo }) => (
-  <a href={tiktokUrl(video.id)} target="_blank" rel="noreferrer" className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute transition-colors hover:text-paper">
+  <a href={tiktokUrl(video.id, video.account)} target="_blank" rel="noreferrer" className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute transition-colors hover:text-paper">
     Voir sur TikTok ↗
   </a>
 )

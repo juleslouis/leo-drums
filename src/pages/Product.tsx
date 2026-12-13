@@ -79,7 +79,7 @@ export default function Product() {
               {p.media.trailer ? (
                 <DemoPlayer groove={p.coverGroove} video={p.media.trailer} duration={60} title={`${p.slug}-trailer`} />
               ) : (
-                <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-line sm:aspect-[4/3]">
+                <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-line lg:aspect-[5/6]">
                   <ProductVisual product={p} large />
                 </div>
               )}

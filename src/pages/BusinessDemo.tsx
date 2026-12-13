@@ -133,8 +133,8 @@ export default function BusinessDemo() {
 
           <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { k: 'Abonnés TikTok', v: compact(a.followers) },
-              { k: "J'aime cumulés", v: compact(a.likes) },
+              { k: 'Abonnés · 2 comptes', v: `${compact(a.followers + brand.secondAccount.followers)}` },
+              { k: "J'aime cumulés", v: compact(a.likes + brand.secondAccount.likes) },
               { k: 'Vidéos à +500 k vues', v: `${a.videosOver500k}` },
               { k: 'Record', v: `${compact(a.topViews)} vues` },
             ].map((s) => (
@@ -145,7 +145,7 @@ export default function BusinessDemo() {
             ))}
           </div>
           <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
-            Source : profil TikTok public, relevé le {a.checkedAt} · collaboration de marque déjà en place : {a.partner}
+            @leowis42 : {compact(a.followers)} abonnés · @leo.wis : {compact(brand.secondAccount.followers)} abonnés, record {compact(brand.secondAccount.topViews)} vues · Source : profils TikTok publics, relevés le {a.checkedAt} · collaboration de marque déjà en place : {a.partner}
           </p>
           <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-line p-5 text-[14px] text-soft sm:flex-row sm:items-center sm:justify-between">
             <p>

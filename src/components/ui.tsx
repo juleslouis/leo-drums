@@ -102,23 +102,32 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
 }
 
 /* ---------------- Visuel produit ---------------- */
-export function ProductVisual({ product, className = '', large = false }: { product: Product; className?: string; large?: boolean }) {
+export function ProductVisual({ product, className = '', large = false, wide = false }: { product: Product; className?: string; large?: boolean; wide?: boolean }) {
   if (product.media.cover) {
-    const accentC = `hsl(${product.hue} 70% 60%)`
+    const src = asset(product.media.cover)
+    const accentC = `hsl(${product.hue} 70% 62%)`
     return (
       <div className={`relative h-full w-full overflow-hidden bg-ink-3 ${className}`}>
-        <img src={asset(product.media.cover)} alt="" loading="lazy" className="h-full w-full object-cover saturate-[.85]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-ink/30" />
-        <div className="absolute inset-0 mix-blend-soft-light" style={{ background: `hsl(${product.hue} 60% 45% / .35)` }} />
-        <div className="absolute left-5 top-5 flex flex-col gap-2">
-          <span className="font-mono text-[11px] tracking-[0.2em] text-paper/90">0{product.order} / 03</span>
+        {wide ? (
+          <>
+            {/* Format large : fond flouté + image entière au centre, pour rester net */}
+            <img src={src} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl" />
+            <div className="absolute inset-0 bg-ink/40" />
+            <img src={src} alt="" loading="lazy" className="relative mx-auto h-full w-auto object-contain shadow-2xl shadow-black/60" />
+          </>
+        ) : (
+          <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: product.media.focus ?? '50% 60%' }} />
+        )}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent" />
+        <div className="absolute left-4 top-4 flex items-center gap-2.5 rounded-full bg-black/45 px-3 py-1.5 backdrop-blur-md">
+          <span className="font-mono text-[10px] tracking-[0.18em] text-paper">0{product.order}</span>
           <span className="flex gap-1">
             {[1, 2, 3].map((n) => (
-              <span key={n} className="h-1 w-4 rounded-full" style={{ background: n <= product.levelRank ? accentC : 'rgba(242,239,233,.25)' }} />
+              <span key={n} className="h-1 w-3 rounded-full" style={{ background: n <= product.levelRank ? accentC : 'rgba(242,239,233,.3)' }} />
             ))}
           </span>
         </div>
-        {large && <span className="absolute bottom-4 right-5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/60">Photo · TikTok @leowis42</span>}
+        {large && <span className="absolute bottom-4 right-5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/70">Photo · TikTok @leo.wis</span>}
       </div>
     )
   }

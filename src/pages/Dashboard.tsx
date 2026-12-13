@@ -46,7 +46,7 @@ export default function Dashboard() {
           <Link to={`/learn/${last.slug}/${lastL.id}`}
             className="group mt-10 grid overflow-hidden rounded-3xl border border-line bg-ink-2 transition-colors hover:border-line-2 md:grid-cols-[1.1fr_1fr]">
             <div className="relative aspect-[16/9] md:aspect-auto">
-              <ProductVisual product={last} large />
+              <ProductVisual product={last} large wide />
               <span className="absolute inset-0 flex items-center justify-center">
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-paper text-ink shadow-2xl transition-transform duration-300 group-hover:scale-105"><Play size={22} /></span>
               </span>
@@ -97,7 +97,7 @@ export default function Dashboard() {
             const pr = courseProgress(p.slug, completed)
             return (
               <Link key={p.slug} to={`/learn/${p.slug}`} className="group overflow-hidden rounded-2xl border border-line bg-ink-2 transition-colors hover:border-line-2">
-                <div className="aspect-[16/9]"><ProductVisual product={p} /></div>
+                <div className="aspect-[16/9]"><ProductVisual product={p} wide /></div>
                 <div className="p-5">
                   <p className="text-[18px] font-semibold tracking-tight">{p.name}</p>
                   <p className="mt-1 text-[13px] text-mute">{p.modules.length} modules · {lessonCount(p)} leçons · {minutes(totalMinutes(p))}</p>
