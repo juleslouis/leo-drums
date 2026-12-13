@@ -14,6 +14,13 @@ et calculateur de chiffre d'affaires (`/business-demo`).
 
 Prérequis : Node.js 20 ou plus récent.
 
+Récupérer le projet :
+
+```bash
+git clone https://github.com/juleslouis/leo-drums.git
+cd leo-drums
+```
+
 Sur ce Mac, Node a été installé sans droits admin dans `~/.local/node`. Pour l'utiliser dans un terminal :
 
 ```bash
