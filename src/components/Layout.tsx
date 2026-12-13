@@ -15,7 +15,7 @@ function DemoBar() {
   if (!brand.demo.enabled) return null
   return (
     <div className="relative z-50 border-b border-line bg-ink-2 text-center">
-      <p className="container-x py-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-soft">
+      <p className="container-x py-2 text-[12px] text-soft">
         <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-brass" />
         <span className="hidden sm:inline">{brand.demo.banner}</span>
         <span className="sm:hidden">{brand.demo.bannerShort}</span>
@@ -137,7 +137,7 @@ function Footer() {
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-3 py-6 text-[12px] text-mute sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {brand.name} · Prototype de démonstration, non commercial. Photos et vidéos : {brand.creator} (@leowis42), via TikTok.</p>
-          <Link to="/business-demo" className="font-mono uppercase tracking-[0.14em] text-line-2 transition-colors hover:text-soft">
+          <Link to="/business-demo" className="text-[12px] text-line-2 transition-colors hover:text-soft">
             Business demo
           </Link>
         </div>

@@ -46,7 +46,7 @@ export default function Checkout() {
       <Link to={`/courses/${p.slug}`} className={`${btn.ghost} -ml-3`}><ArrowLeft size={16} /> Retour au cours</Link>
 
       {/* Étapes */}
-      <ol className="mt-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
+      <ol className="mt-6 flex items-center gap-3 text-[12px]">
         {STEPS.map((s, i) => (
           <li key={s} className={`flex items-center gap-3 ${i <= 1 ? 'text-paper' : 'text-mute'}`}>
             <span className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] ${i < 1 ? 'bg-paper text-ink' : i === 1 ? 'border border-paper' : 'border border-line-2'}`}>

@@ -18,20 +18,19 @@ export function TikTokEmbed({ video, autoPlay = false, className = '', rounded =
   const [on, setOn] = useState(autoPlay)
   return (
     <div className={`group relative aspect-[9/16] overflow-hidden border border-line bg-black ${rounded} ${className}`}>
-      <img src={asset(video.poster)} alt={`${video.song} — cover batterie de Léo`} loading="lazy"
+      <img src={asset(video.poster)} alt={`${video.song}, cover batterie de Léo`} loading="lazy"
         className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out-soft ${on ? '' : 'group-hover:scale-[1.04]'}`} />
       {on ? (
-        <iframe src={tiktokPlayer(video.id)} title={`${video.song} — TikTok de Léo`} loading="lazy"
+        <iframe src={tiktokPlayer(video.id)} title={`${video.song}, TikTok de Léo`}
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
-          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
           className="absolute inset-0 h-full w-full border-0" />
       ) : (
         <button type="button" onClick={() => setOn(true)} aria-label={`Lire ${video.song}`}
           className="absolute inset-0 flex flex-col justify-between p-4 text-left">
           <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/40" />
           <span className="relative flex items-center justify-between">
-            <span className="rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-paper backdrop-blur">
+            <span className="rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-medium text-paper backdrop-blur">
               {compact(video.views)} vues
             </span>
             <TikTokMark />
@@ -58,7 +57,7 @@ export function TikTokMark({ className = '' }: { className?: string }) {
 }
 
 export const TikTokLink = ({ video }: { video: TikTokVideo }) => (
-  <a href={tiktokUrl(video.id, video.account)} target="_blank" rel="noopener noreferrer" className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute transition-colors hover:text-paper">
-    Voir sur TikTok ↗
+  <a href={tiktokUrl(video.id, video.account)} target="_blank" rel="noopener noreferrer" className="shrink-0 text-[13px] text-mute underline-offset-4 transition-colors hover:text-paper hover:underline">
+    Ouvrir sur TikTok ↗
   </a>
 )

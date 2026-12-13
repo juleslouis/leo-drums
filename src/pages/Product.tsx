@@ -83,7 +83,7 @@ export default function Product() {
                   <ProductVisual product={p} large />
                 </div>
               )}
-              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
+              <p className="mt-3 text-[12px] text-mute">
                 {p.media.trailer ? 'Bande-annonce du cours' : `${brand.creator} en POV · la bande-annonce du cours prendra cette place`}
               </p>
             </Reveal>

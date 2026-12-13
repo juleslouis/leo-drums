@@ -144,7 +144,7 @@ export default function BusinessDemo() {
               </div>
             ))}
           </div>
-          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
+          <p className="mt-3 text-[12px] text-mute">
             @leowis42 : {compact(a.followers)} abonnés · @leo.wis : {compact(brand.secondAccount.followers)} abonnés, record {compact(brand.secondAccount.topViews)} vues · Source : profils TikTok publics, relevés le {a.checkedAt} · collaboration de marque déjà en place : {a.partner}
           </p>
           <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-line p-5 text-[14px] text-soft sm:flex-row sm:items-center sm:justify-between">

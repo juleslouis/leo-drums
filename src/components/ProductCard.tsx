@@ -12,7 +12,7 @@ export function ProductCard({ product, detailed = false }: { product: Product; d
         <ProductVisual product={product} className="transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]" />
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-mute">
+        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-mute">
           <span>{product.level}</span>
           <span className="text-line-2">·</span>
           <span>{lessonCount(product)} leçons</span>

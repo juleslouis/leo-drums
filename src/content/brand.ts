@@ -65,8 +65,8 @@ export const brand = {
   /** Mode démonstration : bandeau, paiements désactivés, mentions. */
   demo: {
     enabled: true,
-    banner: 'Prototype de démonstration — aucun paiement réel, aucune donnée collectée.',
-    bannerShort: 'Prototype de démo — paiements désactivés',
+    banner: "Maquette de projet : rien n'est en vente, aucun paiement, aucune donnée collectée.",
+    bannerShort: "Maquette : rien n'est en vente",
   },
 
   legal: {

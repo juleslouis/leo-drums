@@ -63,7 +63,7 @@
     @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
   }
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-mute;
+    @apply text-[13px] font-medium text-brass;
   }
   .h-display {
     @apply text-[clamp(2.5rem,6.2vw,4.9rem)] leading-[0.95] font-semibold tracking-[-0.035em];
@@ -130,14 +130,9 @@ input[type='range'].range::-moz-range-thumb {
 }
 
 /* Apparition au scroll */
+/* Pas d'effet d'apparition : le contenu est là tout de suite. */
 .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.8s var(--ease-out-soft), transform 0.8s var(--ease-out-soft);
-}
-.reveal.is-in {
   opacity: 1;
-  transform: none;
 }
 
 @keyframes ring {

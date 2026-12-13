@@ -107,7 +107,7 @@ export default function Courses() {
               <Link to={`/courses/${g.to.slug}`} className="card block h-full p-6 transition-colors hover:border-line-2 hover:bg-ink-3">
                 <p className="text-[19px] font-semibold">{g.q}</p>
                 <p className="mt-2 leading-relaxed text-soft">{g.a}</p>
-                <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-brass">→ {g.to.name}</p>
+                <p className="mt-5 text-[12px] text-brass">→ {g.to.name}</p>
               </Link>
             </Reveal>
           ))}

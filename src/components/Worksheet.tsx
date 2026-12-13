@@ -14,7 +14,7 @@ export function Worksheet({ product, lesson, name }: { product: Product; lesson:
       <div className="rounded-2xl bg-paper p-6 text-ink sm:p-8">
         <div className="flex items-start justify-between gap-4 border-b border-ink/15 pb-5">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">{brand.name} · {product.name}</p>
+            <p className="text-[12px] text-ink/50">{brand.name} · {product.name}</p>
             <p className="mt-2 text-[22px] font-semibold leading-tight tracking-tight">{name}</p>
             <p className="mt-1 text-[13px] text-ink/60">Leçon : {lesson.title}</p>
           </div>
@@ -23,7 +23,7 @@ export function Worksheet({ product, lesson, name }: { product: Product; lesson:
 
         <div className="mt-6 grid gap-8 sm:grid-cols-2">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">Objectifs</p>
+            <p className="text-[12px] text-ink/50">Objectifs</p>
             <ul className="mt-3 space-y-2 text-[14px]">
               {lesson.objectives.map((o) => (
                 <li key={o} className="flex gap-2.5"><span className="mt-1 h-3.5 w-3.5 shrink-0 rounded-[4px] border border-ink/40" />{o}</li>
@@ -31,7 +31,7 @@ export function Worksheet({ product, lesson, name }: { product: Product; lesson:
             </ul>
           </div>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">Paliers de tempo</p>
+            <p className="text-[12px] text-ink/50">Paliers de tempo</p>
             <div className="mt-3 grid grid-cols-4 gap-2">
               {ladder.map((b, i) => (
                 <div key={b} className="rounded-lg border border-ink/15 p-2 text-center">
@@ -44,11 +44,11 @@ export function Worksheet({ product, lesson, name }: { product: Product; lesson:
         </div>
 
         <div className="mt-8 rounded-xl bg-ink p-4 text-paper">
-          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-mute">Grille · {g.name} · 1 mesure</p>
+          <p className="mb-3 text-[12px] text-mute">Grille · {g.name} · 1 mesure</p>
           <StepGrid groove={lesson.groove} step={-1} />
         </div>
 
-        <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">Notes</p>
+        <p className="mt-8 text-[12px] text-ink/50">Notes</p>
         <div className="mt-3 space-y-5">
           {[0, 1, 2].map((i) => <div key={i} className="h-px bg-ink/15" />)}
         </div>
