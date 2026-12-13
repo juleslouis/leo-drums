@@ -27,9 +27,10 @@ function DemoBar() {
 function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { pathname } = useLocation()
+  const { key } = useLocation()
 
-  useEffect(() => setOpen(false), [pathname])
+  // Ferme le menu à chaque clic de navigation, même vers la page courante
+  useEffect(() => setOpen(false), [key])
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8)
     on()
@@ -146,7 +147,7 @@ function Footer() {
 }
 
 export function ScrollManager() {
-  const { pathname, hash } = useLocation()
+  const { key, hash } = useLocation()
   useEffect(() => {
     if (hash) {
       const id = hash.slice(1)
@@ -154,7 +155,7 @@ export function ScrollManager() {
       return () => clearTimeout(t)
     }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-  }, [pathname, hash])
+  }, [key, hash]) // `key` change à chaque clic, même vers la page déjà affichée
   return null
 }
 
