@@ -1,0 +1,203 @@
+import { Link } from 'react-router-dom'
+import { brand } from '../content/brand'
+import { home } from '../content/home'
+import { products } from '../content/products'
+import { DemoPlayer } from '../components/DemoPlayer'
+import { Arrow, Check, Close } from '../components/Icons'
+import { ProductCard } from '../components/ProductCard'
+import { Accordion, MediaSlot, Reveal, SectionHead, btn } from '../components/ui'
+import { compact } from '../lib/format'
+import { usePageTitle } from '../lib/usePageTitle'
+
+export default function Home() {
+  usePageTitle()
+  const { hero, philosophy, method, clips, transparency } = home
+  const followers = brand.audience.mainAccountFollowers + brand.audience.secondAccountFollowers
+
+  return (
+    <>
+      {/* HERO */}
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_75%_30%,rgba(226,166,74,0.08),transparent_70%)]" />
+        <div className="container-x relative grid items-center gap-12 pb-20 pt-12 md:grid-cols-[1.15fr_1fr] md:gap-16 md:pb-28 md:pt-20">
+          <div>
+            <div className="hero-in"><p className="eyebrow mb-6">{hero.eyebrow}</p></div>
+            <div className="hero-in">
+              <h1 className="h-display">
+                {hero.title[0]}
+                <br />
+                <span className="text-soft">{hero.title[1]}</span>
+              </h1>
+            </div>
+            <div className="hero-in">
+              <p className="mt-7 max-w-[34rem] text-[18px] leading-relaxed text-soft">{hero.subtitle}</p>
+            </div>
+            <div className="hero-in">
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Link to="/courses" className={btn.primary}>{hero.cta} <Arrow size={16} /></Link>
+                <a href="#methode" className={btn.secondary}>{hero.secondary}</a>
+              </div>
+            </div>
+            <div className="hero-in">
+              <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">
+                <div><dt className="eyebrow">Abonnés</dt><dd className="mt-1.5 text-xl font-semibold">{compact(followers)}</dd></div>
+                <div><dt className="eyebrow">Par vidéo</dt><dd className="mt-1.5 text-xl font-semibold">≈ {compact(brand.audience.avgViewsPerVideo)}</dd></div>
+                <div><dt className="eyebrow">Plus de 5 M</dt><dd className="mt-1.5 text-xl font-semibold">{brand.audience.videosOver5M} vidéos</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div className="hero-in mx-auto w-full max-w-[360px]">
+            <div className="relative">
+              <div className="absolute -inset-6 rounded-[40px] bg-[radial-gradient(closest-side,rgba(226,166,74,0.12),transparent)]" />
+              <div className="relative rounded-[30px] border border-line-2 bg-ink-3 p-2 shadow-2xl shadow-black/70">
+                {hero.video ? (
+                  <div className="aspect-[9/16] overflow-hidden rounded-[22px]">
+                    <MediaSlot label="" hint="" src={hero.video} />
+                  </div>
+                ) : (
+                  <DemoPlayer groove="pop" vertical autoPlay loop duration={45} title="hero" className="rounded-[22px]" />
+                )}
+              </div>
+              <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
+                Emplacement vidéo POV · à remplacer par une vidéo de {brand.creator}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* COURS */}
+      <section className="container-x py-20 md:py-28">
+        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <Reveal>
+            <SectionHead eyebrow="Les cours" title="Trois parcours, du premier groove au cover filmé.">
+              Chaque cours se suffit à lui-même. Le programme complet est visible avant l'achat.
+            </SectionHead>
+          </Reveal>
+          <Reveal><Link to="/courses" className={btn.secondary}>Comparer les cours</Link></Reveal>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {products.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 80} className="h-full"><ProductCard product={p} /></Reveal>
+          ))}
+        </div>
+        <p className="mt-6 text-[13px] text-mute">Programmes présentés à titre de concept : les cours ne sont pas encore tournés.</p>
+      </section>
+
+      {/* PHILOSOPHIE */}
+      <section className="border-y border-line bg-ink-2/40">
+        <div className="container-x grid gap-12 py-20 md:grid-cols-2 md:gap-20 md:py-28">
+          <Reveal className="order-2 md:order-1">
+            <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-line">
+              <MediaSlot label={`Portrait de ${brand.creator} à la batterie`} hint="/public/media/portrait.jpg" src={philosophy.portrait} />
+            </div>
+          </Reveal>
+          <div className="order-1 flex flex-col justify-center md:order-2">
+            <Reveal>
+              <SectionHead eyebrow={philosophy.eyebrow} title={philosophy.title} />
+            </Reveal>
+            <Reveal delay={80}>
+              <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-soft">
+                {philosophy.paragraphs.map((p) => <p key={p}>{p}</p>)}
+              </div>
+              <p className="mt-5 font-mono text-[12px] text-mute">— {brand.creator}</p>
+            </Reveal>
+            <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+              {philosophy.principles.map((pr, i) => (
+                <Reveal key={pr.title} delay={i * 80} className="h-full bg-ink-2 p-5">
+                  <p className="font-semibold">{pr.title}</p>
+                  <p className="mt-2 text-[14px] leading-relaxed text-soft">{pr.text}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MÉTHODE */}
+      <section id="methode" className="container-x scroll-mt-24 py-20 md:py-28">
+        <Reveal><SectionHead eyebrow={method.eyebrow} title={method.title}>Le fil rouge des trois cours. Simple à comprendre, et ça demande de la patience.</SectionHead></Reveal>
+        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {method.steps.map((s, i) => (
+            <Reveal key={s.n} delay={i * 80} className="h-full">
+              <li className="card relative h-full p-6">
+                <span className="font-mono text-[12px] text-brass">{s.n}</span>
+                <h3 className="mt-10 text-[22px] font-semibold tracking-tight">{s.title}</h3>
+                <p className="mt-2 leading-relaxed text-soft">{s.text}</p>
+                <div className="mt-6 flex gap-1" aria-hidden>
+                  {[0, 1, 2, 3].map((k) => (
+                    <span key={k} className={`h-1 flex-1 rounded-full ${k <= i ? 'bg-paper/70' : 'bg-ink-4'}`} />
+                  ))}
+                </div>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+
+      {/* APERÇUS */}
+      <section className="py-20 md:py-28">
+        <div className="container-x mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <Reveal><SectionHead eyebrow={clips.eyebrow} title={clips.title} /></Reveal>
+          <Reveal><p className="max-w-sm text-[13px] leading-relaxed text-mute">{clips.note}</p></Reveal>
+        </div>
+        <div className="container-x">
+          <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+            {clips.items.map((c) => (
+              <div key={c.title} className="w-[68vw] max-w-[280px] shrink-0 snap-start lg:w-auto lg:max-w-none">
+                {c.video ? (
+                  <div className="aspect-[9/16] overflow-hidden rounded-2xl border border-line"><MediaSlot label={c.title} hint="" src={c.video} /></div>
+                ) : (
+                  <DemoPlayer groove={c.groove} vertical duration={30} title={c.title} />
+                )}
+                <p className="mt-3 text-[15px] font-medium">{c.title}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TRANSPARENCE */}
+      <section className="container-x py-20 md:py-28">
+        <div className="card grid gap-10 p-8 md:grid-cols-2 md:p-14">
+          <Reveal><SectionHead eyebrow={transparency.eyebrow} title={transparency.title} /></Reveal>
+          <Reveal delay={80}>
+            <ul className="space-y-4">
+              {transparency.items.map((t) => (
+                <li key={t} className="flex items-start gap-3 text-[17px] text-soft">
+                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line-2 text-mute"><Close size={11} /></span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 flex items-start gap-3 border-t border-line pt-6 text-[17px]">
+              <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-paper text-ink"><Check size={12} /></span>
+              {transparency.closing}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="container-x scroll-mt-24 py-20 md:py-28">
+        <div className="grid gap-12 md:grid-cols-[1fr_1.5fr]">
+          <Reveal><SectionHead eyebrow="FAQ" title="Questions fréquentes." /></Reveal>
+          <Reveal delay={80}><Accordion items={home.faq} /></Reveal>
+        </div>
+      </section>
+
+      {/* CTA FINAL */}
+      <section className="container-x">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-ink-2 px-8 py-16 text-center grain md:py-24">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_70%_at_50%_100%,rgba(226,166,74,0.1),transparent)]" />
+            <p className="eyebrow mb-5">Prêt à jouer</p>
+            <h2 className="h-section mx-auto max-w-2xl">Choisis le morceau. On s'occupe de la méthode.</h2>
+            <Link to="/courses" className={`${btn.primary} mt-9`}>{hero.cta} <Arrow size={16} /></Link>
+          </div>
+        </Reveal>
+      </section>
+    </>
+  )
+}
