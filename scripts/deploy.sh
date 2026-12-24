@@ -5,6 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 npm run build
 cp dist/index.html dist/404.html   # routes de l'application monopage
+cp dist/index.html dist/kit.html   # /kit répond 200 : lien partageable
 touch dist/.nojekyll
 NAME=$(git config user.name)
 EMAIL=$(git config user.email)
