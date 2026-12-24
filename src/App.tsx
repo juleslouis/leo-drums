@@ -6,6 +6,7 @@ import Confirmation from './pages/Confirmation'
 import Courses from './pages/Courses'
 import Dashboard from './pages/Dashboard'
 import Home from './pages/Home'
+import Kit from './pages/Kit'
 import { CourseHome, LessonPage } from './pages/Learn'
 import Legal from './pages/Legal'
 import NotFound from './pages/NotFound'
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="legal" element={<Legal />} />
           <Route path="*" element={<NotFound />} />
         </Route>
+        <Route path="kit" element={<Kit />} />
         <Route element={<AppLayout />}>
           <Route path="checkout/:slug" element={<Checkout />} />
           <Route path="checkout/:slug/confirmation" element={<Confirmation />} />

@@ -114,7 +114,7 @@ function Footer() {
           <p className="eyebrow mb-4">Suivre {brand.creator}</p>
           <ul className="space-y-2.5 text-[14px] text-soft">
             {brand.socials.map((s) => (
-              <li key={s.label}>
+              <li key={s.url}>
                 {s.url ? (
                   <a href={s.url} {...(s.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="hover:text-paper">{s.label} <span className="text-mute">{s.handle}</span></a>
                 ) : (
@@ -128,6 +128,7 @@ function Footer() {
           <p className="eyebrow mb-4">Informations</p>
           <ul className="space-y-2.5 text-[14px] text-soft">
             <li><Link to="/learn" className="hover:text-paper">Espace élève</Link></li>
+            <li><Link to="/kit" className="hover:text-paper">Coffret débutant (en anglais)</Link></li>
             <li><Link to="/legal" className="hover:text-paper">Mentions légales (démo)</Link></li>
             <li><Link to="/legal#cgv" className="hover:text-paper">Conditions de vente (démo)</Link></li>
             <li><Link to="/legal#confidentialite" className="hover:text-paper">Confidentialité</Link></li>
