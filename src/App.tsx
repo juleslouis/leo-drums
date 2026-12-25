@@ -5,6 +5,7 @@ import Checkout from './pages/Checkout'
 import Confirmation from './pages/Confirmation'
 import Courses from './pages/Courses'
 import Dashboard from './pages/Dashboard'
+import FirstBeat from './pages/FirstBeat'
 import Home from './pages/Home'
 import Kit from './pages/Kit'
 import { CourseHome, LessonPage } from './pages/Learn'
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="kit" element={<Kit />} />
+        <Route path="first-beat" element={<FirstBeat />} />
         <Route element={<AppLayout />}>
           <Route path="checkout/:slug" element={<Checkout />} />
           <Route path="checkout/:slug/confirmation" element={<Confirmation />} />

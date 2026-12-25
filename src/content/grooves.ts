@@ -128,6 +128,10 @@ const raw = {
       kick: 'x---x---x---x---',
     },
   },
+  // Exercice de la page /first-beat : main droite, puis gauche, puis pied
+  tableRight: { name: 'Main droite', bpm: 56, steps: { hihat: 'x-x-x-x-x-x-x-x-' } },
+  tableHands: { name: 'Deux mains', bpm: 56, steps: { hihat: 'x-x-x-x-x-x-x-x-', snare: '----x-------x---' } },
+  tableBeat: { name: 'Premier rythme', bpm: 56, steps: { hihat: 'x-x-x-x-x-x-x-x-', snare: '----x-------x---', kick: 'x-------x-------' } },
 } satisfies Record<string, Groove>
 
 export type GrooveKey = keyof typeof raw

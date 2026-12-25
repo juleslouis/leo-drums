@@ -128,6 +128,7 @@ function Footer() {
           <p className="eyebrow mb-4">Informations</p>
           <ul className="space-y-2.5 text-[14px] text-soft">
             <li><Link to="/learn" className="hover:text-paper">Espace élève</Link></li>
+            <li><Link to="/first-beat" className="hover:text-paper">Mini-cours à 12 € (en anglais)</Link></li>
             <li><Link to="/kit" className="hover:text-paper">Coffret débutant (en anglais)</Link></li>
             <li><Link to="/legal" className="hover:text-paper">Mentions légales (démo)</Link></li>
             <li><Link to="/legal#cgv" className="hover:text-paper">Conditions de vente (démo)</Link></li>

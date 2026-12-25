@@ -66,6 +66,7 @@ commençant par `/` (ex. `/media/hero.mp4`) sont préfixés automatiquement.
 5. **Espace élève** `/learn` — dernière leçon, progression, cours, fiches PDF, lecteur de leçon.
 6. **Business demo** `/business-demo` — lien discret « Business demo » en bas du footer.
 7. **Coffret débutant** `/kit` — page de test en anglais. Textes et lien de la liste d'attente (`waitlistUrl`, fermée par défaut) dans `src/content/kit.ts`.
+8. **Mini-cours à 12 €** `/first-beat` — page en anglais avec un premier rythme jouable. Textes et lien de prévente (`preorderUrl`, fermé par défaut) dans `src/content/firstBeat.ts`.
 
 Pour repartir de zéro : bouton « Réinitialiser la démo » en bas de l'espace élève.
 

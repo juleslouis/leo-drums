@@ -21,6 +21,7 @@
   --color-paper: #f2efe9;
   --color-brass: #e2a64a;
   --color-brass-2: #c98d33;
+  --color-stick: #c8e63c; /* vert des baguettes de Léo */
   --color-ok: #7fc8a0;
 
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);

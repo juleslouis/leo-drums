@@ -26,7 +26,7 @@ function Waitlist({ className = '' }: { className?: string }) {
 
 export default function Kit() {
   usePageTitle('First song kit')
-  // Seule page en anglais du site
+  // Page en anglais
   useEffect(() => {
     document.documentElement.lang = 'en'
     return () => { document.documentElement.lang = 'fr' }
